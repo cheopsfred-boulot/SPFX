@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dcms-themes-webparts-client-side-solution",
+    "id": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": false,
+    "isDomainIsolated": false,
+    "metadata": {
+      "shortDescription": {
+        "default": "WebParts personnalisés pour les thèmes DCMS"
+      },
+      "longDescription": {
+        "default": "Collection de WebParts SharePoint Framework pour la Division Cloud & Managed Services de CHEOPS TECHNOLOGY. Inclut 3 thèmes : DCMS Centrale (sobre), Offres (coloré), et Une Offre (équilibré)."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    }
+  },
+  "paths": {
+    "zippedPackage": "solution/dcms-themes-webparts.sppkg"
+  }
+}

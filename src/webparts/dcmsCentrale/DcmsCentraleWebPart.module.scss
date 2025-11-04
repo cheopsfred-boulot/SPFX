@@ -1,0 +1,253 @@
+/**
+ * DCMS CENTRALE - Thème Sobre
+ * Fichier SCSS pour le WebPart SPFx
+ */
+
+// ============================================================================
+// VARIABLES
+// ============================================================================
+
+$dcms-bleu-marine: #001633;
+$dcms-orange: #ffa500;
+$dcms-cyan: #0097a7;
+$dcms-bleu-moyen: #005594;
+$dcms-blanc: #ffffff;
+$dcms-gris: #777777;
+$dcms-gris-clair: #f5f5f5;
+
+$dcms-font-principale: 'Segoe UI', 'Segoe UI Light', sans-serif;
+$dcms-font-titre: 'Segoe UI Light', 'Segoe UI', sans-serif;
+
+// ============================================================================
+// CONTENEUR PRINCIPAL
+// ============================================================================
+
+.dcmsCentrale {
+  width: 100%;
+  font-family: $dcms-font-principale;
+  color: $dcms-gris;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+// ============================================================================
+// HEADER
+// ============================================================================
+
+.headerCentral {
+  background-color: $dcms-bleu-marine;
+  color: $dcms-blanc;
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 3px solid $dcms-orange;
+
+  h1 {
+    font-family: $dcms-font-titre;
+    font-size: 32px;
+    font-weight: bold;
+    color: $dcms-orange;
+    margin: 0 0 10px 0;
+  }
+
+  h2 {
+    font-family: $dcms-font-titre;
+    font-size: 24px;
+    font-weight: 300;
+    color: $dcms-blanc;
+    margin: 0;
+  }
+}
+
+// ============================================================================
+// GRILLE DE NAVIGATION
+// ============================================================================
+
+.navGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 30px 20px;
+  background-color: $dcms-gris-clair;
+}
+
+.navCard {
+  background-color: $dcms-bleu-marine;
+  color: $dcms-blanc;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 22, 51, 0.3);
+  }
+
+  h3 {
+    font-family: $dcms-font-titre;
+    font-size: 20px;
+    font-weight: bold;
+    color: $dcms-orange;
+    margin: 0 0 10px 0;
+  }
+
+  p {
+    font-size: 13px;
+    color: $dcms-blanc;
+    line-height: 1.5;
+    margin: 0 0 15px 0;
+  }
+}
+
+.navLink {
+  color: $dcms-orange;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+
+  &:hover {
+    color: $dcms-blanc;
+    text-decoration: underline;
+  }
+}
+
+// ============================================================================
+// SECTION CONTENU
+// ============================================================================
+
+.sectionSobre {
+  background-color: $dcms-blanc;
+  padding: 40px 20px;
+  margin: 20px 0;
+
+  h2 {
+    font-family: $dcms-font-titre;
+    font-size: 28px;
+    color: $dcms-bleu-marine;
+    border-left: 5px solid $dcms-orange;
+    padding-left: 15px;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: $dcms-gris;
+    margin-bottom: 20px;
+  }
+}
+
+// ============================================================================
+// LISTES
+// ============================================================================
+
+.listeSobre {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+
+  li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    color: $dcms-gris;
+    font-size: 13pt;
+
+    &:before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: $dcms-bleu-moyen;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    a {
+      color: $dcms-bleu-moyen;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        color: $dcms-orange;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// BOUTONS
+// ============================================================================
+
+.btnSobre {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: $dcms-bleu-moyen;
+  color: $dcms-blanc;
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $dcms-orange;
+    color: $dcms-blanc;
+  }
+}
+
+// ============================================================================
+// FOOTER
+// ============================================================================
+
+.footerSobre {
+  background-color: $dcms-bleu-marine;
+  color: $dcms-blanc;
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 12px;
+
+  p {
+    margin: 5px 0;
+  }
+
+  a {
+    color: $dcms-blanc;
+    text-decoration: underline;
+
+    &:hover {
+      color: $dcms-orange;
+    }
+  }
+}
+
+// ============================================================================
+// RESPONSIVE
+// ============================================================================
+
+@media screen and (max-width: 768px) {
+  .navGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerCentral {
+    h1 {
+      font-size: 24px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .navCard {
+    min-height: auto;
+  }
+}

@@ -1,0 +1,367 @@
+/**
+ * OFFRES - Thème Coloré
+ * Fichier SCSS pour le WebPart SPFx
+ */
+
+// ============================================================================
+// VARIABLES
+// ============================================================================
+
+$offres-bleu-marine: #001633;
+$offres-orange: #ffa500;
+$offres-cyan: #0097a7;
+$offres-bleu-moyen: #005594;
+$offres-blanc: #ffffff;
+$offres-gris: #777777;
+$offres-gris-clair: #f5f5f5;
+
+$offres-font-principale: 'Segoe UI', 'Segoe UI Light', sans-serif;
+$offres-font-titre: 'Segoe UI Light', 'Segoe UI', sans-serif;
+$offres-font-accent: 'Impact', 'Arial Black', sans-serif;
+
+// ============================================================================
+// CONTENEUR PRINCIPAL
+// ============================================================================
+
+.offres {
+  width: 100%;
+  font-family: $offres-font-principale;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+// ============================================================================
+// HEADER COLORÉ
+// ============================================================================
+
+.headerColore {
+  background: linear-gradient(135deg, $offres-bleu-marine 0%, $offres-bleu-moyen 100%);
+  color: $offres-blanc;
+  padding: 50px 20px;
+  text-align: center;
+  border-bottom: 5px solid $offres-orange;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 165, 0, 0.03) 10px,
+      rgba(255, 165, 0, 0.03) 20px
+    );
+  }
+
+  h1 {
+    font-family: $offres-font-accent;
+    font-size: 36px;
+    font-weight: bold;
+    color: $offres-orange;
+    margin: 0 0 15px 0;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  h2 {
+    font-family: $offres-font-titre;
+    font-size: 24px;
+    font-weight: 300;
+    color: $offres-blanc;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ============================================================================
+// GRILLE D'OFFRES DYNAMIQUE
+// ============================================================================
+
+.gridDynamique {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 40px 20px;
+  background: linear-gradient(to bottom, $offres-gris-clair 0%, white 100%);
+}
+
+.cardDynamique {
+  background: linear-gradient(135deg, $offres-bleu-marine 0%, #002855 100%);
+  color: $offres-blanc;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px solid $offres-cyan;
+  transition: all 0.3s ease;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 165, 0, 0.1) 0%, transparent 70%);
+    transition: transform 0.5s ease;
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 165, 0, 0.4);
+    border-color: $offres-orange;
+
+    &::before {
+      transform: translate(-25%, -25%);
+    }
+  }
+
+  h3 {
+    font-family: $offres-font-accent;
+    font-size: 24px;
+    font-weight: bold;
+    color: $offres-orange;
+    margin: 0 0 15px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    font-size: 14px;
+    color: $offres-blanc;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.cardLink {
+  color: $offres-cyan;
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+
+  &:hover {
+    color: $offres-orange;
+    text-decoration: underline;
+  }
+}
+
+// ============================================================================
+// BADGES
+// ============================================================================
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background-color: $offres-orange;
+  color: $offres-bleu-marine;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 15px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+// ============================================================================
+// SECTIONS ALTERNÉES
+// ============================================================================
+
+.sectionAlternee {
+  padding: 40px 20px;
+
+  &:nth-child(odd) {
+    background-color: $offres-blanc;
+  }
+
+  &:nth-child(even) {
+    background-color: $offres-gris-clair;
+  }
+
+  h2 {
+    font-family: $offres-font-accent;
+    font-size: 32px;
+    color: $offres-orange;
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+}
+
+// ============================================================================
+// LISTES INTERACTIVES
+// ============================================================================
+
+.listeInteractive {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 800px;
+  margin: 0 auto;
+
+  li {
+    padding: 15px 15px 15px 45px;
+    position: relative;
+    color: $offres-gris;
+    font-size: 14pt;
+    margin-bottom: 10px;
+    background-color: rgba(0, 151, 167, 0.05);
+    border-left: 4px solid $offres-cyan;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 165, 0, 0.1);
+      border-left-color: $offres-orange;
+      transform: translateX(5px);
+    }
+
+    &:before {
+      content: "★";
+      position: absolute;
+      left: 15px;
+      color: $offres-orange;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    a {
+      color: $offres-cyan;
+      text-decoration: none;
+      font-weight: 700;
+
+      &:hover {
+        color: $offres-orange;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// BOUTONS DYNAMIQUES
+// ============================================================================
+
+.btnDynamique {
+  display: inline-block;
+  padding: 15px 40px;
+  background: linear-gradient(135deg, $offres-orange 0%, #ff8c00 100%);
+  color: $offres-blanc;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 165, 0, 0.3);
+  text-transform: uppercase;
+
+  &:hover {
+    background: linear-gradient(135deg, #ff8c00 0%, $offres-orange 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 165, 0, 0.5);
+  }
+}
+
+// ============================================================================
+// ENCART PROMO
+// ============================================================================
+
+.promoBox {
+  background: linear-gradient(135deg, $offres-orange 0%, #ff6600 100%);
+  color: $offres-blanc;
+  padding: 40px 30px;
+  border-radius: 10px;
+  margin: 30px 20px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+
+  h3 {
+    font-family: $offres-font-accent;
+    font-size: 28px;
+    margin: 0 0 20px 0;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 25px 0;
+  }
+}
+
+// ============================================================================
+// FOOTER
+// ============================================================================
+
+.footerColore {
+  background: linear-gradient(135deg, $offres-bleu-marine 0%, $offres-bleu-moyen 100%);
+  color: $offres-blanc;
+  padding: 40px 20px;
+  text-align: center;
+  border-top: 5px solid $offres-orange;
+
+  p {
+    margin: 5px 0;
+  }
+
+  a {
+    color: $offres-orange;
+    text-decoration: none;
+    font-weight: 700;
+
+    &:hover {
+      color: $offres-cyan;
+      text-decoration: underline;
+    }
+  }
+}
+
+// ============================================================================
+// RESPONSIVE
+// ============================================================================
+
+@media screen and (max-width: 768px) {
+  .gridDynamique {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px 10px;
+  }
+
+  .headerColore {
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .cardDynamique {
+    min-height: auto;
+  }
+
+  .btnDynamique {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+}
